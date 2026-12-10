@@ -1,0 +1,166 @@
+/*
+Responsive Webcomic Layout Template v1.0
+by Scott Andrew LePera 
+https://scottandrew.com
+
+On BlueSky:
+https://bsky.app/profile/neathobby.com
+*/
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+:root {
+  --nav-font: "PT Sans", serif;
+}
+
+html {
+  font-size: 15px;
+  font-family: var(--nav-font);
+}
+
+body {
+  background-color: #000000;
+  color: #000;
+}
+
+a:link {
+  color: inherit;
+}
+
+header img:first-child {
+  max-inline-size: 100%
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  overflow-y: scroll;
+  background-color: #000000;
+
+  & a {
+    text-decoration: none;
+  }
+}
+
+#upper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+#divider {
+  width: 2px;
+  height: 2rem;
+  background-color: #e4e3e4;
+  margin-left: 15px;
+  margin-right: 15px;
+
+}
+
+#nav-sections {
+  display: flex;
+  & a {
+    font-size: 1.3rem;
+    font-family: var(--nav-font);
+  }
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+  height: 2rem;
+}
+
+.nav-link {
+  color: #e4e3e4;
+}
+
+nav:has(input:checked) {
+  width: 100%;
+}
+
+#nav-toggle {
+  appearance: none;
+  width: 0px;
+  height: 0px;
+  display: none;
+}
+
+label[for="nav-toggle"] {
+  cursor: pointer;
+  font-family: var(--nav-font);
+  &::before {
+    content: "Open ";
+  }
+}
+
+#comic-nav {
+  display: flex;
+  justify-content: space-around;
+  font-family: var(--nav-font);
+  container-type: inline-size;
+  & a {
+    font-size: 6cqi;
+  }
+  
+}
+
+article {
+  font-family: Georgia, Times, 'Times New Roman', serif;
+  font-size: 0.8rem;
+  & p {
+    margin-inline: 0.5rem;
+    margin-block: 0.5rem;
+    line-height: 1.2rem;
+  }
+}
+
+article:empty {
+  display: none;
+}
+
+footer {
+  margin-block-start: 2rem;
+  text-align: center;
+}
+
+/* widescreen overrides ------------------------------------*/
+
+@media (width > 45em) {
+
+  
+  header {
+    grid-column-end: span 2;
+  }
+
+
+  nav {
+    margin-top: 1em;
+    grid-row-start: 2;
+    grid-row-end: span 3;
+    position: relative;
+  }
+
+  #nav-sections {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .menu {
+    display: none;
+  }
+  
+  main {
+    grid-row-end: span 2;
+  }
+
+  #notes {
+    grid-column-start: 2;
+  }
+
+  footer {
+    grid-column-end: span 2
+  }
+}

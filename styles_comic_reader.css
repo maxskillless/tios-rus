@@ -1,0 +1,147 @@
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+:root {
+  --nav-font: "PT Sans", serif;
+}
+
+html {
+  font-size: 15px;
+  font-family: var(--nav-font);
+}
+
+body {
+  color: #000;
+}
+
+a:link {
+  color: inherit;
+}
+
+.comic-page {
+    margin: 0;
+}
+
+.comic-strip {
+    display: flex;
+    flex-direction: column;
+    max-inline-size: 60%;
+}
+
+#cmc-p-1 {
+  margin-top: 4vw;
+}
+
+#cmc-p-last {
+  margin-bottom: 4vw;
+}
+
+.outer {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: center;
+    background-color: #ececec;
+    
+}
+
+#interface-container {
+  position: relative;
+}
+
+.comic-reader-nav {
+  width: 100vw;
+  height: 3vw;
+  background-color: white;
+  position: fixed;
+  z-index: 10;
+  display: flex;
+  vertical-align: middle;
+  justify-content: center;
+  text-align: center;
+}
+
+#upper-comic-reader-nav{
+  top: 0; left: 0;
+}
+
+#lower-comic-reader-nav {
+  bottom: 0; left: 0;
+}
+
+#heading-text {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+h1 {
+  font-family: "Rubik Dirt", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  position: relative;
+  
+}
+
+.button-holder{
+  display: flex;
+}
+
+.interface-button {
+  display: table;
+  height: 2vw; width: 2vw;
+  border: solid #000;
+  border-radius: 0.5vw;
+  border-width: 2px 2px;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.interface-button > i {
+  display: table-cell;
+  vertical-align: middle;
+  text-align: center;
+  transform: translateY(-2%);
+}
+
+#home-btn {
+  left: 0.75vw;
+}
+
+#light-btn {
+  right: 0.75vw;
+}
+
+#up-btn{
+  left: 0.75vw;
+}
+
+#episode-navigator {
+  display: table;
+  height: 3vw;
+  margin: 0;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 0.75vw;
+}
+
+#episode-navigator > div {
+  display: table-cell;
+  vertical-align: middle;
+  text-align: center;
+  transform: translateY(-2%);
+}
+
+[data-btn-type="skip-btn"] {
+  margin-left: 0.5vw;
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Истолкование Теней</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" >
+    <!-- these <link> tags bring in the Kirang Haerang font from Google fonts. You can point these to other fonts, or remove them. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&family=Rubik+Dirt&display=swap" rel="stylesheet">
+    <link href="styles_comic_reader.css" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/22470775c2.js" crossorigin="anonymous"></script>
+    <script src="/data.js"></script>
+  </head>
+  <body>
+    <div class="outer" id="backdrop">
+        <div id="interface-containter">
+          <div class="comic-reader-nav" id="upper-comic-reader-nav">
+            <div class="button-holder" id="upper-button-holder">
+              <a href="/index.html">
+                <div class="interface-button" id="home-btn">
+                  <i class="fa-solid fa-house"></i>
+                </div>
+              </a>
+              
+              <div class="interface-button" id="light-btn">
+                <i class="fa-solid fa-lightbulb"></i>
+              </div>
+            </div>
+            <div id="heading-text">
+              <h1>Обложка</h1>
+            </div>
+          </div>
+
+          <div class="comic-reader-nav" id="lower-comic-reader-nav">
+             <div class="button-holder" id="upper-button-holder">
+              <div class="interface-button" id="up-btn">
+                <i class="fa-solid fa-angles-up"></i>
+              </div>
+              <div id="episode-navigator">
+                <div id="episode-count-show">
+                  <p>#1 / <span id="episode-count"></span></p>
+                </div>
+                <div>
+                  <a href="/1-prologue-video.html">
+                    <i data-btn-type="skip-btn" class="fa-solid fa-angle-right"></i>
+                  </a>
+                  <i data-btn-type="skip-btn" class="fa-solid fa-angles-right"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="comic-strip">
+            <img class="comic-page" id="cmc-p-1" src="img/COVER/1.jpg">
+            <img class="comic-page" id="cmc-p-2" src="img/COVER/2.gif">
+            <img class="comic-page" id="cmc-p-3" src="img/COVER/3_t.jpg">
+            <img class="comic-page" id="cmc-p-4" src="img/COVER/4_t.jpg">
+            <img class="comic-page" id="cmc-p-5" src="img/COVER/5_t.jpg">
+            <img class="comic-page" id="cmc-p-6" src="img/COVER/6_t.jpg">
+            <img class="comic-page" id="cmc-p-7" src="img/COVER/7_t.gif">
+            <img class="comic-page" id="cmc-p-last" src="img/COVER/8.jpg">
+        </div>
+    </div>
+  </body>
+
+  <script type="text/javascript">
+    document.getElementById('episode-count').textContent = EPISODE_COUNT;
+
+    scrollUp = function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return false;
+    }
+    document.getElementById('up-btn').onclick = scrollUp;
+
+    var upperComicReader = document.getElementById('upper-comic-reader-nav');
+    upperComicReader.style.backgroundColor = "white";
+
+    changeTheme = function() {
+      var lowerComicReader = document.getElementById('lower-comic-reader-nav');
+      var backdrop = document.getElementById('backdrop');
+      var episodeCounter = document.querySelector("#episode-count-show > p");
+      var headingText = document.querySelector("#heading-text > h1");
+
+      if (upperComicReader.style.backgroundColor == "white") {
+        upperComicReader.style.backgroundColor = "#161616";
+        lowerComicReader.style.backgroundColor = "#161616";
+        backdrop.style.backgroundColor = "#2c2c2c";
+        episodeCounter.style.color = "white";
+        headingText.style.color = "white";
+        document.querySelectorAll('.interface-button').forEach(item => {
+          item.style.borderColor = "white";
+        })
+        document.querySelectorAll('i').forEach(item => {
+          item.style.color = "white";
+        })
+      } else {
+        upperComicReader.style.backgroundColor = "white";
+        lowerComicReader.style.backgroundColor = "white";
+        backdrop.style.backgroundColor = "#ececec";
+        episodeCounter.style.color = "black";
+        headingText.style.color = "black";
+        document.querySelectorAll('.interface-button').forEach(item => {
+          item.style.borderColor = "black";
+        })
+        document.querySelectorAll('i').forEach(item => {
+          item.style.color = "black";
+        })
+      }
+    }
+    document.getElementById('light-btn').onclick = changeTheme;
+  </script>
